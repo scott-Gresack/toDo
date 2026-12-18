@@ -1,18 +1,19 @@
-var express = require("express");
-var app = express();
-var bodyParser = require("body-parser");
-app.set("view engine", "ejs");
-app.use(bodyParser.urlencoded({
-  extended: true
-}));
+'use strict';
 
-app.get("/", function(req, res){
-	res.render("index");
-});
-app.get("/toDo", function(req, res){
-	res.render("toDo");
-})
+const express = require('express');
+const path = require('node:path');
+const app = express();
 
-app.listen(3000, function(){
-	console.log("---SDI TAG MANAGEMENT ???---");
-});
+app.disable('x-powered-by');
+app.set('views', path.join(__dirname, 'views'));
+app.set('view engine', 'ejs');
+app.use('/assets', express.static(path.join(__dirname, 'public')));
+
+app.get('/', (_req, res) => res.render('index'));
+app.get('/toDo', (_req, res) => res.render('toDo'));
+
+if (require.main === module) {
+  app.listen(process.env.PORT || 3000);
+}
+
+module.exports = app;
